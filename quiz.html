@@ -5,205 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>植物靈魂特質測驗｜感官植療所</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    body {
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    .quiz-wrapper {
-      position: relative !important;
-      z-index: 10 !important;
-      padding-top: 120px;
-      padding-bottom: 60px;
-      min-height: calc(100vh - 70px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .quiz-wrapper::before,
-    .quiz-wrapper::after,
-    .quiz-container::before,
-    .quiz-container::after {
-      display: none !important;
-      content: none !important;
-    }
-
-    .quiz-container {
-      width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 36px 32px;
-      background: #ffffff;
-      border-radius: 20px;
-      box-shadow: 0 12px 32px rgba(52, 66, 56, 0.08);
-      border: 1px solid #e8e3d9;
-      text-align: center;
-      position: relative;
-      z-index: 15;
-    }
-
-    .progress-bar {
-      height: 6px;
-      background: #f0ece1;
-      border-radius: 10px;
-      margin-bottom: 24px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 10%;
-      background: #657762;
-      transition: width 0.35s ease-in-out;
-    }
-
-    .question-step {
-      font-size: 13px;
-      font-weight: 700;
-      color: #8b765e;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-      text-transform: uppercase;
-    }
-
-    .question-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: #344238;
-      margin-bottom: 24px;
-      line-height: 1.5;
-    }
-
-    .options-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-btn {
-      padding: 14px 18px;
-      border: 1.5px solid #e2ded4;
-      background: #faf8f5;
-      border-radius: 12px;
-      color: #344238;
-      font-size: 14.5px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      text-align: left;
-      line-height: 1.45;
-    }
-
-    .option-btn:hover {
-      border-color: #657762;
-      background: #ffffff;
-      box-shadow: 0 4px 12px rgba(101, 119, 98, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .result-box {
-      display: none;
-    }
-
-    .result-icon {
-      font-size: 56px;
-      margin-bottom: 12px;
-    }
-
-    .result-title {
-      font-size: 22px;
-      color: #344238;
-      margin-bottom: 16px;
-      font-weight: 700;
-    }
-
-    .result-desc {
-      font-size: 14.5px;
-      color: #4a5749;
-      line-height: 1.7;
-      margin-bottom: 28px;
-      text-align: left;
-      background: #f9f8f3;
-      padding: 20px 22px;
-      border-radius: 14px;
-      border: 1px solid #eae5db;
-    }
-
-    .result-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-action {
-      display: inline-block;
-      padding: 12px 20px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: none;
-    }
-
-    .btn-main {
-      background: #657762;
-      color: #ffffff;
-    }
-
-    .btn-main:hover {
-      background: #4f5f4d;
-    }
-
-    .btn-secondary {
-      background: #e2ded4;
-      color: #344238;
-    }
-
-    .btn-secondary:hover {
-      background: #d0c9bd;
-    }
-  </style>
 </head>
 <body>
 
-<!-- 全站統一 Header (精簡導覽列) -->
 <header class="navbar">
   <a href="index.html#home" class="logo-brand">
     <span class="logo-title">感官植療所</span>
   </a>
-  <nav>
+  <nav aria-label="主導覽列">
     <a href="index.html#home">首頁</a>
     <a href="index.html#plants">植物角色</a>
-    <a href="product.html">產品</a>
+    <a href="index.html#product">產品</a>
     <a href="index.html#experience">感官體驗</a>
+    <a href="quiz.html" class="active">靈魂測驗</a>
   </nav>
 </header>
 
 <main class="quiz-wrapper">
   <div class="quiz-container">
-    <!-- 測驗進行區 -->
     <div id="quiz-box">
       <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
       <div id="question-number" class="question-step">QUESTION 01 / 10</div>
-      <h2 class="question-title" id="question-text">載入中...</h2>
+      <h1 class="question-title" id="question-text">載入中...</h1>
       <div class="options-grid" id="options-container"></div>
     </div>
 
-    <!-- 測驗結果區 -->
     <div id="result-box" class="result-box">
-      <div class="result-icon" id="res-icon">🪴</div>
-      <div style="font-size: 13px; color: #8b765e; letter-spacing: 2px; font-weight: 700; margin-bottom: 6px;">YOUR PLANT SOUL</div>
+      <div class="result-char-wrap">
+        <img src="images/未命名的作品 4.png" alt="靈魂植物角色" id="res-img" class="result-char-img">
+      </div>
+      <div class="result-eyebrow">YOUR PLANT SOUL</div>
       <h2 class="result-title" id="res-title">你的植物夥伴</h2>
       <div class="result-desc" id="res-desc">說明文字...</div>
-      
+
+      <!-- 互補植療夥伴卡片 -->
+      <div class="complement-card">
+        <div class="complement-label">COMPLEMENTARY PARTNER｜互補植療夥伴</div>
+        <div class="complement-main">
+          <div class="complement-char-wrap">
+            <img src="images/未命名的作品 1.png" alt="互補植療夥伴角色" id="comp-img" class="complement-char-img">
+          </div>
+          <div class="complement-info">
+            <h3 id="comp-name">互補植物名稱</h3>
+            <p id="comp-desc">互補說明文字...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 再測一次、返回首頁 -->
       <div class="result-actions">
-        <button onclick="restartQuiz()" class="btn-action btn-secondary">🔄 再測一次</button>
-        <a href="index.html#plants" class="btn-action btn-main">🌿 查看植物角色</a>
-        <a href="index.html" class="btn-action btn-secondary">🏠 返回首頁</a>
+        <button type="button" onclick="restartQuiz()" class="btn-action btn-secondary">🔄 再測一次</button>
+        <a href="index.html#home" class="btn-action btn-main">🏠 返回首頁</a>
       </div>
     </div>
   </div>
@@ -234,7 +86,7 @@
       ]
     },
     {
-      q: "3. 面對突如其來的計畫變更，你的反應是？",
+      q: "3. 面對突如來的計畫變更，你的反應是？",
       options: [
         { text: "保持冷靜沉穩，堅定應對不慌張", key: "tiger" },
         { text: "快速評估利弊，尋找最有效益的備案", key: "pachira" },
@@ -326,60 +178,91 @@
   const plantResults = {
     tiger: {
       name: "白玉虎尾蘭",
-      icon: "🪴",
-      desc: "【堅定守護 ✕ 冷靜沉穩】<br>你擁有強大的內心與獨立氣場。就像白玉虎尾蘭一樣，能淨化周圍的喧囂，給身邊的人帶來滿滿的安全感。"
-    },
-    pachira: {
-      name: "馬拉巴栗",
-      icon: "🌳",
-      desc: "【事業財富 ✕ 踏實圓融】<br>你是一位務實且具備遠見的行動者。像馬拉巴栗般根基紮實、展現旺盛生命力，總能在生活中穩健前行。"
-    },
-    rosemary: {
-      name: "迷迭香",
-      icon: "🌿",
-      desc: "【智慧靈感 ✕ 敏銳記憶】<br>你具備細膩的觀察力與豐富直覺。如同迷迭香清新的草本香氣，總能喚醒身邊人的記憶與靈光一閃的創造力。"
+      img: "images/未命名的作品 4.png",
+      desc: "【健康守護 ✕ 冷靜沉穩】<br>你擁有強大的內心與獨立氣場。就像白玉虎尾蘭一樣，能安靜守護周圍的喧囂，給身邊的人帶來滿滿的安全感。",
+      comp: {
+        name: "銅錢草",
+        img: "images/未命名的作品 1.png",
+        desc: "習慣自己扛、偶爾太緊繃的你，搭配圓融樂觀、輕鬆流轉的銅錢草節奏，能提醒自己適時放鬆，不把自己逼太緊。"
+      }
     },
     coin: {
       name: "銅錢草",
-      icon: "☘️",
-      desc: "【幸福圓滿 ✕ 隨遇而安】<br>你擁有極強的適應力與樂觀心態。像銅錢草般葉片圓潤，不論身處什麼環境都能蓬勃生長，帶來幸運與圓滿。"
+      img: "images/未命名的作品 1.png",
+      desc: "【事業財富 ✕ 隨遇而安】<br>你擁有極強的適應力與樂觀心態。像銅錢草般圓潤飽滿，不論身處什麼環境都能蓬勃生長，帶來好運與累積。",
+      comp: {
+        name: "白玉虎尾蘭",
+        img: "images/未命名的作品 4.png",
+        desc: "隨和自在、容易順著環境走的你，搭配冷靜獨立、界線清晰的白玉虎尾蘭，能幫助你穩住原則與生活節奏。"
+      }
+    },
+    pachira: {
+      name: "馬拉巴栗",
+      img: "images/未命名的作品 2.png",
+      desc: "【人際關係 ✕ 踏實圓融】<br>你是一位務實且善於連結他人的行動者。像馬拉巴栗般根基紮實、展現旺盛生命力，總能在生活中穩健前行。",
+      comp: {
+        name: "白鶴芋",
+        img: "images/未命名的作品.png",
+        desc: "總是往前衝、習慣把事情扛好的你，需要像白鶴芋般溫柔包容的能量，接住累積的情緒，讓自己好好喘口氣。"
+      }
     },
     peace: {
       name: "白鶴芋",
-      icon: "🪷",
-      desc: "【心靈平靜 ✕ 溫柔包容】<br>你內心渴望和諧，具備極高同理心。就像白鶴芋純潔的花朵，能撫平焦慮與不安，用溫柔的力量帶來寧靜。"
+      img: "images/未命名的作品.png",
+      desc: "【幸福圓滿 ✕ 溫柔包容】<br>你內心渴望和諧，具備極高同理心。就像白鶴芋純潔的姿態，能撫平焦慮與不安，用溫柔的力量帶來寧靜。",
+      comp: {
+        name: "馬拉巴栗",
+        img: "images/未命名的作品 2.png",
+        desc: "細膩溫柔、容易照顧別人情緒的你，搭配務實穩健、充滿行動力的馬拉巴栗，能為你帶來踏實前進的支撐感。"
+      }
+    },
+    rosemary: {
+      name: "迷迭香",
+      img: "images/未命名的作品 3.png",
+      desc: "【智慧靈感 ✕ 敏銳記憶】<br>你具備細膩的觀察力與豐富直覺。如同迷迭香清新的草本香氣，總能喚醒身邊人的記憶與靈光一閃的創造力。",
+      comp: {
+        name: "聖羅勒",
+        img: "images/未命名的作品 5.png",
+        desc: "腦袋轉得快、想法容易發散的你，搭配沉靜安定、帶有祝福儀式感的聖羅勒，能幫助思緒沉澱下來。"
+      }
     },
     basil: {
-      name: "羅勒",
-      icon: "🌱",
-      desc: "【熱情陪伴 ✕ 人際連結】<br>你充滿熱情與生活煙火氣。如同料理中不可或缺的羅勒香氣，只要有你在的地方就充滿活力與歡笑。"
+      name: "聖羅勒",
+      img: "images/未命名的作品 5.png",
+      desc: "【運氣加持 ✕ 沉靜祝福】<br>你擁有獨特的生活韻律與正向能量。如同聖羅勒的草本氣息，在日常中為自己與他人帶來安心與好運。",
+      comp: {
+        name: "迷迭香",
+        img: "images/未命名的作品 3.png",
+        desc: "沉穩安定、重視生活感受的你，搭配思緒敏銳、靈感豐富的迷迭香，能為平穩的日常激盪出新的火花。"
+      }
     }
   };
 
   let currentQuestion = 0;
-  let scores = { tiger: 0, pachira: 0, rosemary: 0, coin: 0, peace: 0, basil: 0 };
+  const scores = { tiger: 0, pachira: 0, rosemary: 0, coin: 0, peace: 0, basil: 0 };
 
   function renderQuestion() {
     const qData = questions[currentQuestion];
     document.getElementById('question-number').innerText = `QUESTION ${String(currentQuestion + 1).padStart(2, '0')} / 10`;
     document.getElementById('question-text').innerText = qData.q;
-    document.getElementById('progress').style.width = `${((currentQuestion + 1) / 10) * 100}%`;
+    document.getElementById('progress').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
 
     const container = document.getElementById('options-container');
     container.innerHTML = '';
 
     qData.options.forEach(opt => {
       const btn = document.createElement('button');
+      btn.type = 'button';
       btn.className = 'option-btn';
       btn.innerText = opt.text;
-      btn.onclick = () => handleSelect(opt.key);
+      btn.addEventListener('click', () => handleSelect(opt.key));
       container.appendChild(btn);
     });
   }
 
   function handleSelect(key) {
     scores[key] += 1;
-    currentQuestion++;
+    currentQuestion += 1;
     if (currentQuestion < questions.length) {
       renderQuestion();
     } else {
@@ -393,7 +276,7 @@
 
     let maxPlant = 'tiger';
     let maxScore = -1;
-    for (let key in scores) {
+    for (const key in scores) {
       if (scores[key] > maxScore) {
         maxScore = scores[key];
         maxPlant = key;
@@ -401,14 +284,24 @@
     }
 
     const res = plantResults[maxPlant];
-    document.getElementById('res-icon').innerText = res.icon;
+    const resImg = document.getElementById('res-img');
+    resImg.src = res.img;
+    resImg.alt = `${res.name}角色`;
     document.getElementById('res-title').innerText = `你的靈魂植物夥伴：${res.name}`;
     document.getElementById('res-desc').innerHTML = res.desc;
+
+    const compImg = document.getElementById('comp-img');
+    compImg.src = res.comp.img;
+    compImg.alt = `${res.comp.name}互補角色`;
+    document.getElementById('comp-name').innerText = res.comp.name;
+    document.getElementById('comp-desc').innerText = res.comp.desc;
   }
 
   function restartQuiz() {
     currentQuestion = 0;
-    scores = { tiger: 0, pachira: 0, rosemary: 0, coin: 0, peace: 0, basil: 0 };
+    for (const key in scores) {
+      scores[key] = 0;
+    }
     document.getElementById('result-box').style.display = 'none';
     document.getElementById('quiz-box').style.display = 'block';
     renderQuestion();
@@ -419,3 +312,5 @@
 
 </body>
 </html>
+
+
