@@ -15,7 +15,7 @@
   <nav aria-label="主導覽列">
     <a href="index.html#home">首頁</a>
     <a href="index.html#plants">植物角色</a>
-    <a href="index.html#product">產品</a>
+    <a href="index.html#product-gallery">產品</a>
     <a href="index.html#experience">感官體驗</a>
     <a href="quiz.html" class="active">靈魂測驗</a>
   </nav>
@@ -24,293 +24,265 @@
 <main class="quiz-wrapper">
   <div class="quiz-container">
     <div id="quiz-box">
-      <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
-      <div id="question-number" class="question-step">QUESTION 01 / 10</div>
-      <h1 class="question-title" id="question-text">載入中...</h1>
-      <div class="options-grid" id="options-container"></div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 10%;"></div>
+      </div>
+      <div class="question-step" id="question-step">QUESTION 01 / 10</div>
+      <h2 class="question-title" id="question-title">載入題目中...</h2>
+      <div class="options-grid" id="options-grid"></div>
     </div>
 
-    <div id="result-box" class="result-box">
+    <div class="result-box" id="result-box">
       <div class="result-char-wrap">
-        <img src="images/未命名的作品 4.png" alt="靈魂植物角色" id="res-img" class="result-char-img">
+        <img id="result-char-img" src="images/character-tiger.png" alt="測驗結果Q版植物角色" class="result-char-img">
       </div>
-      <div class="result-eyebrow">YOUR PLANT SOUL</div>
-      <h2 class="result-title" id="res-title">你的植物夥伴</h2>
-      <div class="result-desc" id="res-desc">說明文字...</div>
+      <div class="result-eyebrow">YOUR PLANT SOUL MATCH</div>
+      <h2 class="result-title" id="result-title">你的命定植物</h2>
+      <div class="result-desc" id="result-desc"></div>
 
-      <!-- 互補植療夥伴卡片 -->
-      <div class="complement-card">
-        <div class="complement-label">COMPLEMENTARY PARTNER｜互補植療夥伴</div>
+      <div class="complement-card" id="complement-card">
+        <div class="complement-label">互補陪伴推薦・COMPLEMENTARY MATCH</div>
         <div class="complement-main">
           <div class="complement-char-wrap">
-            <img src="images/未命名的作品 1.png" alt="互補植療夥伴角色" id="comp-img" class="complement-char-img">
+            <img id="complement-char-img" src="images/character-coin.png" alt="互補Q版植物角色" class="complement-char-img">
           </div>
           <div class="complement-info">
-            <h3 id="comp-name">互補植物名稱</h3>
-            <p id="comp-desc">互補說明文字...</p>
+            <h3 id="complement-title">互補植物角色</h3>
+            <p id="complement-desc"></p>
           </div>
         </div>
       </div>
 
-      <!-- 再測一次、返回首頁 -->
       <div class="result-actions">
-        <button type="button" onclick="restartQuiz()" class="btn-action btn-secondary">🔄 再測一次</button>
-        <a href="index.html#home" class="btn-action btn-main">🏠 返回首頁</a>
+        <button class="btn-action btn-main" id="restart-btn" type="button">重新測驗</button>
+        <a href="index.html#plants" class="btn-action btn-secondary">查看植物角色</a>
+        <a href="index.html#product-gallery" class="btn-action btn-secondary">查看六款植療陶盆</a>
       </div>
     </div>
   </div>
 </main>
 
 <script>
-  const questions = [
-    {
-      q: "1. 結束忙碌的一天回到家，你的第一反應是？",
-      options: [
-        { text: "戴上耳機，享受完全安靜的獨處時光", key: "tiger" },
-        { text: "檢視今日收穫，順手整理明日待辦事項", key: "pachira" },
-        { text: "點燃香氛、聽音樂，激發靈感與想像", key: "rosemary" },
-        { text: "躺在沙發上隨性滑影片，放空休息", key: "coin" },
-        { text: "泡杯熱茶深呼吸，釋放累積的壓力", key: "peace" },
-        { text: "打給朋友聊天，分享今天發生的趣事", key: "basil" }
-      ]
-    },
-    {
-      q: "2. 當你身心疲憊時，哪種場景最能幫你充電？",
-      options: [
-        { text: "簡約安全的私人房間，不受外人打擾", key: "tiger" },
-        { text: "充滿條理的工作桌，看著目標逐漸達成", key: "pachira" },
-        { text: "陽光灑落、散發草本香氣的自然花園", key: "rosemary" },
-        { text: "熱鬧有趣、隨時有驚喜的文創市集", key: "coin" },
-        { text: "綠意環繞、寧靜平和的山林秘境", key: "peace" },
-        { text: "氣氛熱絡、充滿歡笑的友人聚會", key: "basil" }
-      ]
-    },
-    {
-      q: "3. 面對突如來的計畫變更，你的反應是？",
-      options: [
-        { text: "保持冷靜沉穩，堅定應對不慌張", key: "tiger" },
-        { text: "快速評估利弊，尋找最有效益的備案", key: "pachira" },
-        { text: "敏銳察覺變化，從中尋找新靈感", key: "rosemary" },
-        { text: "隨遇而安，相信船到橋頭自然直", key: "coin" },
-        { text: "先撫平情緒，以溫柔平和的心態面對", key: "peace" },
-        { text: "主動找夥伴討論，集思廣益解決問題", key: "basil" }
-      ]
-    },
-    {
-      q: "4. 在朋友或團隊眼中，你通常是什麼角色？",
-      options: [
-        { text: "冷靜獨立的依靠，給人滿滿安全感", key: "tiger" },
-        { text: "務實可靠的大佬，引領大家達成目標", key: "pachira" },
-        { text: "靈感源源不絕的智囊，給予獨到見解", key: "rosemary" },
-        { text: "隨和圓融的幸運星，帶給周遭好運", key: "coin" },
-        { text: "溫暖包容的傾聽者，撫慰大家的焦慮", key: "peace" },
-        { text: "熱情活潑的氣氛帶動者，絕不冷場", key: "basil" }
-      ]
-    },
-    {
-      q: "5. 你理想中的空間佈置風格是？",
-      options: [
-        { text: "簡約俐落、獨立私密的質感空間", key: "tiger" },
-        { text: "沉穩大氣、富有價值的木質植物風", key: "pachira" },
-        { text: "擺滿書籍與手作香氛的靈感角落", key: "rosemary" },
-        { text: "圓潤可愛、充滿生活樂趣的小天地", key: "coin" },
-        { text: "純淨採光、無壓力的平靜避風港", key: "peace" },
-        { text: "熱鬧有溫度、方便隨時招待朋友的空間", key: "basil" }
-      ]
-    },
-    {
-      q: "6. 面對生活中的壓力，你習慣怎麼釋放？",
-      options: [
-        { text: "自我淨化消化，獨自重新站穩腳步", key: "tiger" },
-        { text: "轉化為行動力，透過解決問題找回掌控感", key: "pachira" },
-        { text: "透過寫作、創作或興趣抒發情緒", key: "rosemary" },
-        { text: "吃頓美食、睡個好覺，順其自然就好", key: "coin" },
-        { text: "冥想放鬆，允許自己暫時休息喘息", key: "peace" },
-        { text: "找信任的朋友大聊一場，釋放情緒", key: "basil" }
-      ]
-    },
-    {
-      q: "7. 你最認同哪一種生活哲學？",
-      options: [
-        { text: "保有獨立自我，堅定守護心中信念", key: "tiger" },
-        { text: "腳踏實地耕耘，讓努力開花結果", key: "pachira" },
-        { text: "保持好奇直覺，隨時捕捉生活靈感", key: "rosemary" },
-        { text: "圓滿自在，順應自然就是最大幸運", key: "coin" },
-        { text: "內心平靜溫柔，感受歲月靜好", key: "peace" },
-        { text: "熱情分享真誠，用渲染力點亮日常", key: "basil" }
-      ]
-    },
-    {
-      q: "8. 當你走進一個新環境，你最希望為它帶來什麼感覺？",
-      options: [
-        { text: "明確的安全界線與專注氛圍", key: "tiger" },
-        { text: "穩重專業與有價值的氣場", key: "pachira" },
-        { text: "清新且令人激發思考的氣息", key: "rosemary" },
-        { text: "親切溫馨、沒有壓力的舒適感", key: "coin" },
-        { text: "柔和平靜、能讓人安心的氣氛", key: "peace" },
-        { text: "歡樂熱情、充滿生機的生活氣息", key: "basil" }
-      ]
-    },
-    {
-      q: "9. 當身邊朋友獲得成功時，你的第一想法是？",
-      options: [
-        { text: "默默在背後給予最穩固的支持", key: "tiger" },
-        { text: "受到鼓舞，自己也要按部就班實現目標", key: "pachira" },
-        { text: "為對方的獨特感到高興，並交流新觀點", key: "rosemary" },
-        { text: "覺得大家都很順利圓滿，共享這份好運", key: "coin" },
-        { text: "由衷感到平靜祝福，給予溫暖擁抱", key: "peace" },
-        { text: "超級興奮！第一時間舉杯為對方熱烈慶祝", key: "basil" }
-      ]
-    },
-    {
-      q: "10. 如果用一個詞形容你最近理想的生活狀態，那是：",
-      options: [
-        { text: "獨立堅韌，不隨波逐流", key: "tiger" },
-        { text: "踏實累積，成果蓬勃發展", key: "pachira" },
-        { text: "思緒敏銳，靈感源源不絕", key: "rosemary" },
-        { text: "輕盈彈性，順應各種變化", key: "coin" },
-        { text: "清澈平靜，減少無謂紛擾", key: "peace" },
-        { text: "熱情連結，充滿互動與溫度", key: "basil" }
-      ]
-    }
-  ];
+const questions = [
+  {
+    q: "鬧鐘響了第一聲，你通常是什麼狀態？",
+    options: [
+      { text: "立刻關掉、再賴床五分鐘，起床後一定要喝溫水才清醒", scores: { tiger: 3, peace: 1 } },
+      { text: "腦袋馬上開始跑今天的行程與待辦清單", scores: { coin: 3, rosemary: 1 } },
+      { text: "慢慢伸個懶腰，看一下窗外天氣跟今天的幸運色", scores: { basil: 3, peace: 1 } },
+      { text: "先滑一下手機，看朋友有沒有傳訊息或限動", scores: { pachira: 3, coin: 1 } }
+    ]
+  },
+  {
+    q: "通勤或走去上課/上班的路上，你最常做什麼？",
+    options: [
+      { text: "戴耳機聽熟悉的老歌或輕音樂，把外界聲音隔開", scores: { tiger: 2, peace: 2 } },
+      { text: "順便聽 Podcast、新聞或背一下腦中的計畫", scores: { rosemary: 3, coin: 1 } },
+      { text: "放空觀察路上的店面、招牌或路邊的小植物", scores: { basil: 3 } },
+      { text: "邊走邊傳訊息回朋友，或是思考晚上要約誰吃飯", scores: { pachira: 3 } }
+    ]
+  },
+  {
+    q: "中午休息時間，你最容易怎麼決定要吃什麼？",
+    options: [
+      { text: "點平常最習慣、不容易踩雷的那幾家", scores: { tiger: 3, peace: 1 } },
+      { text: "看 CP 值、出餐速度，吃飽才能繼續衝", scores: { coin: 3 } },
+      { text: "突然想吃什麼就去吃，全憑今天的直覺", scores: { basil: 3, rosemary: 1 } },
+      { text: "問同事或朋友「你們要吃什麼？」一起去湊熱鬧", scores: { pachira: 3, peace: 1 } }
+    ]
+  },
+  {
+    q: "分組報告或開會突然卡住、沒人講話時，你會？",
+    options: [
+      { text: "先記下大家說過的重點，等氣氛緩一點再整理", scores: { tiger: 2, rosemary: 2 } },
+      { text: "直接跳出來說「那我們先決定截止日跟分工吧」", scores: { coin: 3, pachira: 1 } },
+      { text: "拋出一個有點跳躍、但可能意外有效的新點子", scores: { rosemary: 3, basil: 1 } },
+      { text: "開個小玩笑或問比較安靜的組員意見，暖一下場", scores: { pachira: 3, peace: 1 } }
+    ]
+  },
+  {
+    q: "出門前發現外面突然下起大雨，你的第一個念頭是？",
+    options: [
+      { text: "還好有看天氣預報／包包本來就有放傘", scores: { tiger: 3 } },
+      { text: "完蛋，通勤時間要拉長了，得重新排一下行程", scores: { coin: 3, rosemary: 1 } },
+      { text: "雖然有點麻煩，但雨聲其實滿療癒的", scores: { peace: 3, basil: 1 } },
+      { text: "傳訊息提醒身邊的人「外面下雨記得帶傘」", scores: { pachira: 3, peace: 1 } }
+    ]
+  },
+  {
+    q: "發薪日或拿到一筆意外的小獎金，你最想怎麼花？",
+    options: [
+      { text: "大部分先存起來，留一小部分買實用的生活用品", scores: { tiger: 3, coin: 1 } },
+      { text: "拿去投資自己（課程、工具）或規劃下一筆理財", scores: { coin: 3, rosemary: 1 } },
+      { text: "買一個一直很喜歡但捨不得下手的小物犒賞自己", scores: { basil: 2, peace: 2 } },
+      { text: "約家人或好朋友吃頓大餐，一起開心一下", scores: { pachira: 3 } }
+    ]
+  },
+  {
+    q: "逛咖啡廳或書店時，哪一個座位最吸引你？",
+    options: [
+      { text: "靠牆、光線柔和、不會一直有人經過的角落", scores: { tiger: 2, peace: 2 } },
+      { text: "有插座、桌面夠大，方便打開電腦做事的位置", scores: { coin: 2, rosemary: 2 } },
+      { text: "靠窗邊，抬頭就能看到樹葉或街景的位置", scores: { basil: 3, peace: 1 } },
+      { text: "中間的大長桌或靠近吧台，可以感受到人氣", scores: { pachira: 3 } }
+    ]
+  },
+  {
+    q: "週末完全沒有安排行程，你會怎麼度過？",
+    options: [
+      { text: "睡到自然醒、洗衣服、把房間收乾淨就很滿足", scores: { tiger: 3, peace: 1 } },
+      { text: "順便把平常沒時間做的副業、作品或筆記補完", scores: { coin: 2, rosemary: 2 } },
+      { text: "看一部電影、泡杯茶，慢慢享受不被打擾的時間", scores: { peace: 3, basil: 1 } },
+      { text: "臨時問朋友「等一下要不要出來喝一杯／吃下午茶」", scores: { pachira: 3, coin: 1 } }
+    ]
+  },
+  {
+    q: "收到朋友傳來「最近好累，可以聽我說嗎？」你會怎麼回？",
+    options: [
+      { text: "先關心對方有沒有好好吃飯睡覺，安靜陪他講完", scores: { tiger: 3, peace: 1 } },
+      { text: "聽完後幫他條列分析「哪些事可以先放掉」", scores: { rosemary: 3, coin: 1 } },
+      { text: "說一句「沒事的，這陣子過了就會順起來」給他力量", scores: { basil: 3, peace: 1 } },
+      { text: "直接約出來「走啦，我請你喝飲料，見面講」", scores: { pachira: 3 } }
+    ]
+  },
+  {
+    q: "睡前關燈躺在床上，你的腦袋通常在想什麼？",
+    options: [
+      { text: "今天終於結束了，趕快睡飽明天才有力氣", scores: { tiger: 3 } },
+      { text: "盤點今天完成了哪些事、明天要先處理哪件", scores: { coin: 3, rosemary: 1 } },
+      { text: "期待明天會不會有什麼好事情發生", scores: { basil: 3, pachira: 1 } },
+      { text: "回想今天跟誰聊得最開心，或是發呆放空慢慢睡著", scores: { peace: 2, pachira: 2 } }
+    ]
+  }
+];
 
-  const plantResults = {
-    tiger: {
-      name: "白玉虎尾蘭",
-      img: "images/未命名的作品 4.png",
-      desc: "【健康守護 ✕ 冷靜沉穩】<br>你擁有強大的內心與獨立氣場。就像白玉虎尾蘭一樣，能安靜守護周圍的喧囂，給身邊的人帶來滿滿的安全感。",
-      comp: {
-        name: "銅錢草",
-        img: "images/未命名的作品 1.png",
-        desc: "習慣自己扛、偶爾太緊繃的你，搭配圓融樂觀、輕鬆流轉的銅錢草節奏，能提醒自己適時放鬆，不把自己逼太緊。"
-      }
-    },
-    coin: {
-      name: "銅錢草",
-      img: "images/未命名的作品 1.png",
-      desc: "【事業財富 ✕ 隨遇而安】<br>你擁有極強的適應力與樂觀心態。像銅錢草般圓潤飽滿，不論身處什麼環境都能蓬勃生長，帶來好運與累積。",
-      comp: {
-        name: "白玉虎尾蘭",
-        img: "images/未命名的作品 4.png",
-        desc: "隨和自在、容易順著環境走的你，搭配冷靜獨立、界線清晰的白玉虎尾蘭，能幫助你穩住原則與生活節奏。"
-      }
-    },
-    pachira: {
-      name: "馬拉巴栗",
-      img: "images/未命名的作品 2.png",
-      desc: "【人際關係 ✕ 踏實圓融】<br>你是一位務實且善於連結他人的行動者。像馬拉巴栗般根基紮實、展現旺盛生命力，總能在生活中穩健前行。",
-      comp: {
-        name: "白鶴芋",
-        img: "images/未命名的作品.png",
-        desc: "總是往前衝、習慣把事情扛好的你，需要像白鶴芋般溫柔包容的能量，接住累積的情緒，讓自己好好喘口氣。"
-      }
-    },
-    peace: {
-      name: "白鶴芋",
-      img: "images/未命名的作品.png",
-      desc: "【幸福圓滿 ✕ 溫柔包容】<br>你內心渴望和諧，具備極高同理心。就像白鶴芋純潔的姿態，能撫平焦慮與不安，用溫柔的力量帶來寧靜。",
-      comp: {
-        name: "馬拉巴栗",
-        img: "images/未命名的作品 2.png",
-        desc: "細膩溫柔、容易照顧別人情緒的你，搭配務實穩健、充滿行動力的馬拉巴栗，能為你帶來踏實前進的支撐感。"
-      }
-    },
-    rosemary: {
-      name: "迷迭香",
-      img: "images/未命名的作品 3.png",
-      desc: "【智慧靈感 ✕ 敏銳記憶】<br>你具備細膩的觀察力與豐富直覺。如同迷迭香清新的草本香氣，總能喚醒身邊人的記憶與靈光一閃的創造力。",
-      comp: {
-        name: "聖羅勒",
-        img: "images/未命名的作品 5.png",
-        desc: "腦袋轉得快、想法容易發散的你，搭配沉靜安定、帶有祝福儀式感的聖羅勒，能幫助思緒沉澱下來。"
-      }
-    },
-    basil: {
-      name: "聖羅勒",
-      img: "images/未命名的作品 5.png",
-      desc: "【運氣加持 ✕ 沉靜祝福】<br>你擁有獨特的生活韻律與正向能量。如同聖羅勒的草本氣息，在日常中為自己與他人帶來安心與好運。",
-      comp: {
-        name: "迷迭香",
-        img: "images/未命名的作品 3.png",
-        desc: "沉穩安定、重視生活感受的你，搭配思緒敏銳、靈感豐富的迷迭香，能為平穩的日常激盪出新的火花。"
-      }
-    }
-  };
+const plantResults = {
+  tiger: {
+    title: "白玉虎尾蘭・健康守護（26.8%）",
+    img: "images/character-tiger.png",
+    desc: "你外表沉穩、內心可靠，習慣先把生活打理好，也常默默照顧別人的需求，卻容易忘記替自己留白。白玉虎尾蘭像一道安靜的護盾，提醒你把健康與界線放在第一位。",
+    complement: "coin",
+    complementDesc: "搭配銅錢草的開朗動能，能幫你在守住穩定的同時，多一點向外拓展與迎接機會的勇氣。"
+  },
+  coin: {
+    title: "銅錢草・事業財富（25.4%）",
+    img: "images/character-coin.png",
+    desc: "你有行動力、對目標敏銳，也懂得在日常中累積價值。銅錢草象徵圓融與豐盛，陪伴你在衝刺事業與生活的路上保持亮眼節奏。",
+    complement: "peace",
+    complementDesc: "搭配白鶴芋的柔和溫度，能在忙碌衝刺之後，替你留下一塊不必表現、單純放鬆的角落。"
+  },
+  basil: {
+    title: "聖羅勒・運氣加持（12.7%）",
+    img: "images/character-basil.png",
+    desc: "你對氛圍與直覺很敏銳，喜歡在安靜的儀式感裡重整能量。聖羅勒帶來沉靜而正向的祝福，陪你在起伏之間校準方向。",
+    complement: "rosemary",
+    complementDesc: "搭配迷迭香的清晰思緒，能讓直覺與靈感更容易落地成具體可執行的行動。"
+  },
+  rosemary: {
+    title: "迷迭香・智慧靈感（11.3%）",
+    img: "images/character-rosemary.png",
+    desc: "你擅長觀察、分析與創作，腦袋總在運轉。迷迭香代表清醒與創造力，適合放在需要專注思考的書桌或工作室。",
+    complement: "pachira",
+    complementDesc: "搭配馬拉巴栗的親和連結，能在獨立思考之外，為你帶來更多對話、合作與溫度。"
+  },
+  peace: {
+    title: "白鶴芋・幸福圓滿（9.9%）",
+    img: "images/character-peace.png",
+    desc: "你重視生活質感與情緒平衡，希望身邊的人事物都能自在相處。白鶴芋用溫潤的陪伴感，守護你心中那份柔軟與圓滿。",
+    complement: "tiger",
+    complementDesc: "搭配白玉虎尾蘭的穩健支撐，當外界雜音變多時，能給你更堅實的安全感。"
+  },
+  pachira: {
+    title: "馬拉巴栗・人際關係（5.6%）",
+    img: "images/character-pachira.png",
+    desc: "你親切、有感染力，擅長串連人與人之間的默契。馬拉巴栗像交織的枝幹，象徵彼此扶持與長久的情誼。",
+    complement: "basil",
+    complementDesc: "搭配聖羅勒的靜謐氣場，能在熱絡社交後幫你把能量收回來，維持內在澄澈。"
+  }
+};
 
-  let currentQuestion = 0;
-  const scores = { tiger: 0, pachira: 0, rosemary: 0, coin: 0, peace: 0, basil: 0 };
+let currentIndex = 0;
+const scores = { tiger: 0, coin: 0, basil: 0, rosemary: 0, peace: 0, pachira: 0 };
 
-  function renderQuestion() {
-    const qData = questions[currentQuestion];
-    document.getElementById('question-number').innerText = `QUESTION ${String(currentQuestion + 1).padStart(2, '0')} / 10`;
-    document.getElementById('question-text').innerText = qData.q;
-    document.getElementById('progress').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+const quizBox = document.getElementById("quiz-box");
+const resultBox = document.getElementById("result-box");
+const progressFill = document.getElementById("progress-fill");
+const questionStep = document.getElementById("question-step");
+const questionTitle = document.getElementById("question-title");
+const optionsGrid = document.getElementById("options-grid");
 
-    const container = document.getElementById('options-container');
-    container.innerHTML = '';
+function renderQuestion() {
+  const item = questions[currentIndex];
+  const pct = ((currentIndex + 1) / questions.length) * 100;
+  progressFill.style.width = `${pct}%`;
+  const stepNum = String(currentIndex + 1).padStart(2, "0");
+  const totalNum = String(questions.length).padStart(2, "0");
+  questionStep.textContent = `QUESTION ${stepNum} / ${totalNum}`;
+  questionTitle.textContent = item.q;
+  optionsGrid.innerHTML = "";
 
-    qData.options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'option-btn';
-      btn.innerText = opt.text;
-      btn.addEventListener('click', () => handleSelect(opt.key));
-      container.appendChild(btn);
+  item.options.forEach((opt) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.textContent = opt.text;
+    btn.addEventListener("click", () => {
+      Object.entries(opt.scores).forEach(([key, val]) => {
+        scores[key] = (scores[key] || 0) + val;
+      });
+      currentIndex += 1;
+      if (currentIndex < questions.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
     });
-  }
+    optionsGrid.appendChild(btn);
+  });
+}
 
-  function handleSelect(key) {
-    scores[key] += 1;
-    currentQuestion += 1;
-    if (currentQuestion < questions.length) {
-      renderQuestion();
-    } else {
-      showResult();
+function showResult() {
+  const order = ["tiger", "coin", "basil", "rosemary", "peace", "pachira"];
+  let winnerKey = order[0];
+  order.forEach((key) => {
+    if (scores[key] > scores[winnerKey]) {
+      winnerKey = key;
     }
-  }
+  });
 
-  function showResult() {
-    document.getElementById('quiz-box').style.display = 'none';
-    document.getElementById('result-box').style.display = 'block';
+  const winner = plantResults[winnerKey];
+  const complement = plantResults[winner.complement];
 
-    let maxPlant = 'tiger';
-    let maxScore = -1;
-    for (const key in scores) {
-      if (scores[key] > maxScore) {
-        maxScore = scores[key];
-        maxPlant = key;
-      }
-    }
+  const resultImg = document.getElementById("result-char-img");
+  resultImg.src = winner.img;
+  resultImg.alt = `${winner.title} Q版植物角色`;
 
-    const res = plantResults[maxPlant];
-    const resImg = document.getElementById('res-img');
-    resImg.src = res.img;
-    resImg.alt = `${res.name}角色`;
-    document.getElementById('res-title').innerText = `你的靈魂植物夥伴：${res.name}`;
-    document.getElementById('res-desc').innerHTML = res.desc;
+  document.getElementById("result-title").textContent = winner.title;
+  document.getElementById("result-desc").textContent = winner.desc;
 
-    const compImg = document.getElementById('comp-img');
-    compImg.src = res.comp.img;
-    compImg.alt = `${res.comp.name}互補角色`;
-    document.getElementById('comp-name').innerText = res.comp.name;
-    document.getElementById('comp-desc').innerText = res.comp.desc;
-  }
+  const compImg = document.getElementById("complement-char-img");
+  compImg.src = complement.img;
+  compImg.alt = `${complement.title} Q版植物角色`;
 
-  function restartQuiz() {
-    currentQuestion = 0;
-    for (const key in scores) {
-      scores[key] = 0;
-    }
-    document.getElementById('result-box').style.display = 'none';
-    document.getElementById('quiz-box').style.display = 'block';
-    renderQuestion();
-  }
+  document.getElementById("complement-title").textContent = complement.title;
+  document.getElementById("complement-desc").textContent = winner.complementDesc;
 
+  quizBox.style.display = "none";
+  resultBox.style.display = "block";
+}
+
+document.getElementById("restart-btn").addEventListener("click", () => {
+  currentIndex = 0;
+  Object.keys(scores).forEach((k) => { scores[k] = 0; });
+  resultBox.style.display = "none";
+  quizBox.style.display = "block";
   renderQuestion();
-</script>
+});
 
+renderQuestion();
+</script>
 </body>
 </html>
+
 
 

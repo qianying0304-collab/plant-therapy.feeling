@@ -307,7 +307,7 @@ h2 {
 }
 
 /* ==========================================
-   民調與植物翻轉卡（圖片範圍放大、白色資訊區）
+   民調與植物翻轉卡（正面植物照片貼邊滿版、背面角色放大）
    ========================================== */
 .plants {
   background: var(--bg-cream);
@@ -472,8 +472,45 @@ h2 {
   transform: rotateY(180deg);
 }
 
-/* 上半部：放大圖片 / 植物假擬空位展示區（依紅線範圍放大） */
-.plant-photo-box,
+/* 正面植物照片：貼邊滿版呈現 */
+.plant-photo-box {
+  height: 415px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.plant-photo-box.basil {
+  background: #f5f5c5;
+}
+
+.front-plant-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.flip-card:hover .front-plant-img {
+  transform: scale(1.04);
+}
+
+/* 聖羅勒植物照片：緊貼底邊不留白，並往上放大填滿 */
+.front-plant-img.pos-basil {
+  object-fit: cover;
+  object-position: center bottom;
+  transform-origin: center bottom;
+  transform: scale(1.22);
+}
+
+.flip-card:hover .front-plant-img.pos-basil {
+  transform: scale(1.26);
+}
+
+/* 背面角色圖：放大展示區 */
 .back-char-stage {
   height: 415px;
   width: 100%;
@@ -491,45 +528,8 @@ h2 {
 .pachira { background: #dbe4d7; }
 .snake { background: #e3e8dc; }
 .money { background: #ece9d6; }
-.basil { background: #dfe8da; }
+.back-char-stage.basil { background: #dfe8da; }
 
-/* 正面植物照片假擬留空位 */
-.plant-placeholder {
-  width: calc(100% - 12px);
-  height: calc(100% - 14px);
-  border: 1.5px dashed rgba(45, 56, 48, 0.28);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.55);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  text-align: center;
-  padding: 16px;
-  color: var(--text-main);
-}
-
-.placeholder-tag {
-  font-size: 10.5px;
-  letter-spacing: 2.5px;
-  font-weight: 700;
-  color: var(--accent-earth);
-}
-
-.plant-placeholder strong {
-  font-family: var(--font-serif);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.plant-placeholder small {
-  font-size: 12.5px;
-  color: var(--text-sub);
-}
-
-/* 背面角色圖：放大接近紅線外框且完整不裁切 */
 .back-char-stage img.back-char-img {
   height: 100%;
   max-height: 404px;
@@ -558,7 +558,7 @@ h2 {
   font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 1px;
-  box-shadow: 0 2px 8px rgba(45, 56, 48, 0.06);
+  box-shadow: 0 2px 8px rgba(45, 56, 48, 0.08);
 }
 
 /* 下半部：乾淨白色資訊區 */
@@ -624,91 +624,10 @@ h2 {
 }
 
 /* ==========================================
-   產品區塊：無邊框滿版呈現與六盆橫幅合照排版
+   產品區塊
    ========================================== */
 .product-section {
   background: var(--bg-white);
-}
-
-.product {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 56px;
-  align-items: center;
-}
-
-.ceramic-pot-frame {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 18px 38px rgba(45, 56, 48, 0.08);
-  background: #f1eee7;
-}
-
-.ceramic-pot-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.45s ease;
-}
-
-.ceramic-pot-frame:hover img {
-  transform: scale(1.02);
-}
-
-.product-copy h2 {
-  margin: 12px 0 20px;
-}
-
-.product-copy > p {
-  margin-bottom: 16px;
-  font-size: 15.5px;
-  color: var(--text-sub);
-}
-
-.feature-list {
-  display: grid;
-  gap: 16px;
-  margin-top: 32px;
-}
-
-.feature-list > div {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  padding-top: 16px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.feature-list b {
-  font-family: var(--font-serif);
-  color: var(--accent-earth);
-  font-size: 20px;
-}
-
-.feature-list span {
-  font-weight: 700;
-  color: var(--text-main);
-  font-size: 15.5px;
-}
-
-.feature-list small {
-  font-weight: 400;
-  color: var(--text-sub);
-  font-size: 13px;
-}
-
-.product-cta {
-  margin-top: 36px;
-}
-
-.product-gallery-block {
-  margin-top: 108px;
-  padding-top: 72px;
-  border-top: 1px solid var(--border-subtle);
 }
 
 .product-gallery-block h3 {
@@ -1193,7 +1112,6 @@ footer small {
   }
 
   .concept-grid,
-  .product,
   .title-row,
   .survey-section,
   .values,
@@ -1270,6 +1188,13 @@ footer small {
   .plant-photo-box,
   .back-char-stage {
     height: 350px;
+  }
+
+  .plant-photo-box {
+    padding: 0;
+  }
+
+  .back-char-stage {
     padding: 6px 6px 4px;
   }
 
@@ -1323,4 +1248,3 @@ footer small {
     max-height: 292px;
   }
 }
-
